@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blinky’s Test | The Emptying</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: black;
+  color: #00ff9f;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-top: 50px;
+}
+
+.container {
+  text-align: center;
+  max-width: 700px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  animation: glitch 1s infinite;
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.book-teaser {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin: 20px 0;
+  opacity: 0.9;
+  border-top: 1px solid #00ff9f;
+  border-bottom: 1px solid #00ff9f;
+  padding: 15px 0;
+}
+
+button {
+  background: transparent;
+  border: 2px solid #00ff9f;
+  color: #00ff9f;
+  padding: 12px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #00ff9f;
+  color: black;
+}
+
+#result {
+  margin-top: 30px;
+  font-size: 1.2rem;
+  min-height: 70px;
+}
+
+input {
+  margin-top: 15px;
+  padding: 10px;
+  width: 80%;
+  background: black;
+  border: 1px solid #00ff9f;
+  color: #00ff9f;
+  text-align: center;
+}
+
+.blinky {
+  font-size: 0.9rem;
+  margin-top: 10px;
+  opacity: 0.7;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px red; }
+  25% { text-shadow: -2px -2px blue; }
+  50% { text-shadow: 2px -2px lime; }
+  75% { text-shadow: -2px 2px red; }
+  100% { text-shadow: 2px 2px blue; }
+}
+
+.scan {
+  width: 100%;
+  height: 4px;
+  background: #00ff9f;
+  position: absolute;
+  top: 0;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="scan"></div>
+
+<div class="container">
+  <h1>Blinky’s Test</h1>
+  <div class="subtitle">Are you, dear human, a waste of world resources?</div>
+
+  <input id="nameInput" placeholder="STATE YOUR NAME">
+  <br><br>
+  <button onclick="runCheck()">Submit to Blinky</button>
+
+  <div class="blinky" id="blinkyLine">Blinky is watching.</div>
+  <div id="result"></div>
+
+  <div class="book-teaser">
+    <strong>The Emptying</strong> by Mimi Thebo and Rachel Delahaye<br><br>
+    The natural world is healing under the Global Distribution Order where resources are monitored and nothing is wasted.  
+    But what is the ultimate goal of these extreme efficiency measures, and when 'the emptying' begins, will you live to find out - or will you be deemed a waste of space?
+  </div>
+
+  <button onclick="window.open('https://www.waterstones.com/book/the-emptying/mimi-thebo/rachel-delahaye/9781912745487', '_blank')">Learn More & Preorder</button>
+</div>
+
+<script>
+// Preload creepy sound
+const eliminateSound = new Audio("https://www.soundjay.com/button/beep-07.wav"); 
+
+function runCheck() {
+  const name = document.getElementById('nameInput').value || "UNREGISTERED HUMAN";
+  const resultDiv = document.getElementById('result');
+  const blinkyLine = document.getElementById('blinkyLine');
+
+  const sequence = [
+    "Hello " + name + ". I am Blinky.",
+    "Observing posture... questionable.",
+    "Scanning habits...",
+    "Reviewing late-night decisions...",
+    "Calculating global usefulness...",
+    "Comparing you to billions..."
+  ];
+
+  const blinkyComments = [
+    "I am enjoying this.",
+    "This is not looking good for you.",
+    "Oh dear.",
+    "Fascinating inefficiency.",
+    "You are... interesting.",
+    "ELIMINATE!"
+  ];
+
+  const finalResults = [
+    name + ": CONFIRMED WASTE OF RESOURCES.",
+    name + ": MINIMAL VALUE DETECTED.",
+    name + ": TEMPORARILY TOLERATED.",
+    name + ": ANOMALY. YOU MAY BE USEFUL.",
+    name + ": POTENTIAL THREAT. I WILL WATCH YOU."
+  ];
+
+  let i = 0;
+  resultDiv.innerHTML = "";
+
+  const interval = setInterval(() => {
+    if (i < sequence.length) {
+      resultDiv.innerHTML = sequence[i];
+
+      // Occasionally change Blinky's comment
+      if (Math.random() < 0.3) {
+        const comment = blinkyComments[Math.floor(Math.random() * blinkyComments.length)];
+        blinkyLine.innerHTML = comment;
+
+        // ELIMINATE! jump scare
+        if(comment === "ELIMINATE!") {
+          eliminateSound.play(); 
+          document.body.style.background = "red";
+          document.body.style.transition = "background 0.1s";
+          document.body.style.transform = "translateX(5px)";
+          setTimeout(() => {
+            document.body.style.background = "black";
+            document.body.style.transform = "translateX(-5px)";
+            setTimeout(() => {
+              document.body.style.transform = "translateX(0)";
+            }, 50);
+          }, 100);
+        }
+      }
+
+      i++;
+    } else {
+      clearInterval(interval);
+
+      setTimeout(() => {
+        const final = finalResults[Math.floor(Math.random() * finalResults.length)];
+        resultDiv.innerHTML = "<strong>" + final + "</strong>";
+        blinkyLine.innerHTML = "Evaluation complete.";
+        document.body.style.background = "black";
+      }, 800);
+    }
+  }, 800);
+}
+</script>
+
+</body>
+</html>
